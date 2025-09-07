@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Welcome, {{ user['firstname'] }} {{ user['lastname'] }}</h2>
+
+  {% if user['user_type'] == 'doctor' %}
+    <div class="mt-4">
+      <h4>Doctor Panel</h4>
+      <a href="{{ url_for('new_blog') }}" class="btn btn-primary me-2">➕ Create Blog</a>
+      <a href="{{ url_for('doctor_blogs') }}" class="btn btn-secondary">📑 My Blogs</a>
+    </div>
+  {% endif %}
+
+  {% if user['user_type'] == 'patient' %}
+    <div class="mt-4">
+      <h4>Browse Blogs by Category</h4>
+      <div class="list-group">
+        <a href="{{ url_for('blogs_category', category='Mental Health') }}" class="list-group-item list-group-item-action">
+          🧠 Mental Health
+        </a>
+        <a href="{{ url_for('blogs_category', category='Heart Disease') }}" class="list-group-item list-group-item-action">
+          ❤️ Heart Disease
+        </a>
+        <a href="{{ url_for('blogs_category', category='Covid19') }}" class="list-group-item list-group-item-action">
+          🦠 Covid19
+        </a>
+        <a href="{{ url_for('blogs_category', category='Immunization') }}" class="list-group-item list-group-item-action">
+          💉 Immunization
+        </a>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

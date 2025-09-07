@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Blog Posts</h2>
+<ul>
+    {% for post in posts %}
+        <li>{{ post.title }} - {{ post.category }} ({{ 'Draft' if post.is_draft else 'Published' }})</li>
+    {% endfor %}
+</ul>
+{% endblock %}

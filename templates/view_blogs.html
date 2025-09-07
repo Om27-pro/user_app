@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>All Blogs</title>
+</head>
+<body>
+    <h1>All Blogs</h1>
+    {% for category, blogs in blogs_by_category.items() %}
+        <h2>{{ category }}</h2>
+        <ul>
+            {% for blog in blogs %}
+                <li>
+                    <h4>{{ blog.title }}</h4>
+                    {% if blog.image_path %}
+                        <img src="{{ blog.image_path }}" width="150" alt="Blog Image"><br>
+                    {% endif %}
+                    <p>
+                        {{ blog.summary.split()[:15] | join(' ') }}{% if blog.summary.split()|length > 15 %}...{% endif %}
+                    </p>
+                </li>
+            {% else %}
+                <li>No blogs available in this category.</li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+</body>
+</html>

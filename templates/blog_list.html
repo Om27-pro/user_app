@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Blog Posts</h2>
+
+  {% for category, blogs in blogs_by_category.items() %}
+    <h3 class="mt-4">{{ category }}</h3>
+    {% if blogs %}
+      <div class="row">
+        {% for blog in blogs %}
+        <div class="col-md-6 mb-4">
+          <div class="card h-100">
+            {% if blog.image %}
+            <img src="{{ url_for('static', filename=blog.image) }}" class="card-img-top" alt="{{ blog.title }}">
+            {% endif %}
+            <div class="card-body">
+              <h5 class="card-title">{{ blog.title }}</h5>
+              <p class="card-text">
+                {% set words = blog.summary.split() %}
+                {% if words|length > 15 %}
+                  {{ words[:15]|join(' ') }}...
+                {% else %}
+                  {{ blog.summary }}
+                {% endif %}
+              </p>
+              <a href="{{ url_for('blog.blog_detail', blog_id=blog.id) }}" class="btn btn-primary btn-sm">Read More</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No posts available in this category.</p>
+    {% endif %}
+  {% endfor %}
+</div>
+{% endblock %}

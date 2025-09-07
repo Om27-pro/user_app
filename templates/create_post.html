@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Create Blog Post</h2>
+<form method="POST" enctype="multipart/form-data">
+    <input type="text" name="title" placeholder="Title" required><br>
+    <input type="file" name="image"><br>
+    <select name="category">
+        <option value="Mental Health">Mental Health</option>
+        <option value="Heart Disease">Heart Disease</option>
+        <option value="Covid19">Covid19</option>
+        <option value="Immunization">Immunization</option>
+    </select><br>
+    <textarea name="summary" placeholder="Summary" required></textarea><br>
+    <textarea name="content" placeholder="Content" required></textarea><br>
+    <label><input type="checkbox" name="is_draft"> Save as Draft</label><br>
+    <button type="submit">Publish</button>
+</form>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>{{ blog.title }}</h2>
+  <p><b>By:</b> {{ blog.author }} | <b>Date:</b> {{ blog.created_at }}</p>
+  {% if blog.image %}
+    <img src="{{ blog.image }}" class="img-fluid mb-3">
+  {% endif %}
+  <h5>Category: {{ blog.category }}</h5>
+  <p>{{ blog.content }}</p>
+</div>
+{% endblock %}
